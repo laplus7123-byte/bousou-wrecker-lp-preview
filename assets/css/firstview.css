@@ -103,13 +103,13 @@ body{
   margin:0 auto;
 }
 
-/* スマホ: FV＋CTAが最初の画面に収まる（下部に電話CTA） */
+/* スマホ: 最上部ノーぼったくりは幅いっぱい・比率維持。メインFVは下の電話CTAと収める */
 @media (max-width:639.98px){
   .fv.fv--firstscreen .fv-h1 img.fv-img,
   .fv.fv--firstscreen .fv-h1 picture > img{
-    /* 設計幅640上の高さ。画面高×(640/画面幅) − CTA帯ぶん */
-    max-height:calc(100svh * 640 / 100vw - 290px);
-    max-height:calc(100vh * 640 / 100vw - 290px);
+    /* 設計幅640上の高さ。画面高×(640/画面幅) − 上部バナー(約250) − CTA帯 */
+    max-height:calc(100svh * 640 / 100vw - 540px);
+    max-height:calc(100vh * 640 / 100vw - 540px);
     object-fit:contain;
     object-position:center top;
   }
@@ -154,13 +154,21 @@ body{
   margin:0;
   background:#fff;
   line-height:0;
+  width:100%;
 }
-.fv-assurance-banner img{
+.fv-assurance-banner picture{
   display:block;
   width:100%;
-  max-width:100%;
-  height:auto;
+}
+.fv-assurance-banner img,
+.fv-assurance-banner .fv-img--assurance{
+  display:block;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
   margin:0;
+  object-fit:contain;
+  object-position:center top;
 }
 
 /* 固定電話バー: page-canvas外。下LP（画面幅）にぴったり合わせる */
