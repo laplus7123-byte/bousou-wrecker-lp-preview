@@ -1,16 +1,14 @@
 /* =========================================================
-   FV直下CTA（cta--hero）のかっこいい再デザイン
-   - 影・グロー・装飾グラデなし（色面と字の大きさで締める）
+   FV直下CTA：指定ボタン画像を配置
    ========================================================= */
 
 .cta.cta--hero{
-  padding:28px 18px 26px;
+  padding:22px 16px 24px;
   background:#163f36;
   text-align:center;
 }
 .cta.cta--hero::before{
-  /* 既存の斜線テクスチャは弱めて、色面を優先 */
-  opacity:.35;
+  opacity:.3;
 }
 .cta.cta--hero::after{
   height:8px;
@@ -22,119 +20,49 @@
   );
 }
 .cta.cta--hero .cta-inner{
-  gap:14px;
+  gap:0;
   max-width:440px;
   margin-inline:auto;
-  align-items:stretch;
+  align-items:center;
 }
 
-.cta-hero-status{
-  margin:8px 0 0;
-  padding:0;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.12em;
-  line-height:1.4;
-  color:#f5c518;
-  text-align:center;
-}
-
-.cta.cta--hero .cta-lead-mid{
+.cta-hero-btn{
   display:block;
   width:100%;
-  margin:0;
-  padding:0;
-  border:0;
+  max-width:400px;
+  margin:0 auto;
+  line-height:0;
   border-radius:0;
   background:transparent;
-  color:#fff;
-  font-size:clamp(20px, 5.6vw, 26px);
-  font-weight:900;
-  line-height:1.35;
-  letter-spacing:.04em;
-  text-align:center;
-  word-break:keep-all;
-}
-
-.cta.cta--hero .btn-tel--hero{
-  width:100%;
-  max-width:none;
-  margin:2px 0 0;
-  padding:16px 18px;
-  gap:14px;
-  border:0;
-  border-radius:10px;
-  background:#f0711b;
   box-shadow:none;
-  justify-content:flex-start;
-  text-align:left;
+  transition:transform .12s ease;
 }
-.cta.cta--hero .btn-tel--hero:hover{
-  background:#d95f0e;
+.cta-hero-btn:hover{
   transform:translateY(-1px);
-  box-shadow:none;
 }
-.cta.cta--hero .btn-tel--hero:active{
+.cta-hero-btn:active{
   transform:translateY(1px);
-  background:#c4550c;
 }
-.cta.cta--hero .btn-tel-icon{
-  flex:0 0 auto;
-  display:grid;
-  place-items:center;
-  width:48px;
-  height:48px;
-  border-radius:8px;
-  background:#b3470a;
-  font-size:26px;
-  line-height:1;
+.cta-hero-btn:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:4px;
 }
-.cta.cta--hero .btn-tel-body{
-  flex:1 1 auto;
-  min-width:0;
-  gap:2px;
+.cta-hero-btn picture{
+  display:block;
+  width:100%;
 }
-.cta.cta--hero .btn-tel-label{
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.06em;
-  opacity:1;
-  color:rgba(255,255,255,.92);
-}
-.cta.cta--hero .btn-tel-num{
-  font-size:clamp(20px, 5.8vw, 24px);
-  font-weight:900;
-  letter-spacing:.06em;
-  line-height:1.2;
-}
-
-.cta-hero-tel{
+.cta-hero-btn img{
+  display:block;
+  width:100%;
+  height:auto;
   margin:0;
-  padding:0;
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:.08em;
-  color:#fff;
-  text-align:center;
-  font-variant-numeric:tabular-nums;
 }
 
 @media (min-width:768px){
   .cta.cta--hero{
-    padding:36px 28px 32px;
+    padding:28px 24px 30px;
   }
-  .cta.cta--hero .cta-lead-mid{
-    font-size:28px;
-  }
-  .cta.cta--hero .btn-tel--hero{
-    padding:18px 22px;
-  }
-  .cta.cta--hero .btn-tel-icon{
-    width:54px;
-    height:54px;
-    font-size:28px;
-  }
-  .cta.cta--hero .btn-tel-num{
-    font-size:26px;
+  .cta-hero-btn{
+    max-width:440px;
   }
 }
