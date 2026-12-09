@@ -35,17 +35,35 @@
   border-radius:0;
   background:transparent;
   box-shadow:none;
-  transition:transform .12s ease;
+  transform-origin:center center;
+  animation:ctaHeroPulse 1.6s ease-in-out infinite;
 }
 .cta-hero-btn:hover{
-  transform:translateY(-1px);
+  animation-play-state:paused;
+  transform:scale(1.04);
 }
 .cta-hero-btn:active{
-  transform:translateY(1px);
+  animation-play-state:paused;
+  transform:scale(0.98);
 }
 .cta-hero-btn:focus-visible{
   outline:3px solid #fff;
   outline-offset:4px;
+}
+
+@keyframes ctaHeroPulse{
+  0%, 100%{ transform:scale(1); }
+  50%{ transform:scale(1.06); }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cta-hero-btn{
+    animation:none;
+  }
+  .cta-hero-btn:hover,
+  .cta-hero-btn:active{
+    transform:none;
+  }
 }
 .cta-hero-btn picture{
   display:block;
